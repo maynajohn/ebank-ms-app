@@ -1,0 +1,35 @@
+package me.enset.ebankservice.web;
+
+import me.enset.ebankservice.entities.BankAccount;
+import me.enset.ebankservice.service.EBankService;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RestController;
+
+import java.util.List;
+
+@RestController
+public class BankAccountRestController {
+    private final EBankService bankAccountService;
+
+    public BankAccountRestController(EBankService bankAccountService) {
+        this.bankAccountService = bankAccountService;
+    }
+
+    @GetMapping("/accounts")
+    public List<BankAccount> getAllBankAccounts() {
+        return bankAccountService.getAllBankAccounts();
+    }
+
+    @GetMapping("/account/{id}")
+    public BankAccount findBankAccountById(@PathVariable String id) {
+        return bankAccountService.findBankAccountById(id);
+    }
+
+    @PostMapping("/accounts")
+    public BankAccount saveBankAccount(@RequestBody BankAccount bankAccount) {
+        return bankAccountService.saveBankAccount(bankAccount);
+    }
+}
